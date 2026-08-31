@@ -34,7 +34,11 @@ public class UserService implements UserDetailsService {
     public UserDetails loadUserByUsername(@NonNull String username) throws UsernameNotFoundException {
         return userRepository
                 .findByEmail(username)
-                .orElseThrow(()-> new ResourceNotFoundException("User with email " + username + " not found."));
+                .orElseThrow(()-> new BadCredentialsException("User with email " + username + " not found."));
+    }
+
+    public User getUserById(Long userId){
+        return userRepository.findById(userId).orElseThrow(()->new ResourceNotFoundException("user with id " + userId + " not found"));
     }
 
     // Signup flow
